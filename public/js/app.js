@@ -8,6 +8,36 @@ let currentUser = JSON.parse(localStorage.getItem('user') || 'null');
 
 // ========== CAPTCHA ========== 
 
+// ========== CONTACT FORM ==========
+function handleContactSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+    const btn = document.getElementById('contactSendBtn');
+
+    // Animate button
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.style.pointerEvents = 'none';
+
+    // Open mailto
+    const subject = encodeURIComponent(`Message from ${name} via Vidya HMS`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:krishnagopal102006@gmail.com?subject=${subject}&body=${body}`;
+
+    // Show success after brief delay
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check"></i> Message sent!';
+        btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:8px;"></i> Send Message';
+            btn.style.background = 'linear-gradient(135deg,var(--primary-500),var(--primary-600))';
+            btn.style.pointerEvents = 'auto';
+            document.getElementById('contactForm').reset();
+        }, 2500);
+    }, 1000);
+}
+
 // ========== API HELPER ==========
 async function api(endpoint, method = 'GET', body = null) {
     try {
@@ -129,6 +159,7 @@ function showAdminSection(sectionId, element) {
     if (sectionId === 'adminHome') { if (typeof loadAdminDashboard === 'function') loadAdminDashboard(); }
     else if (sectionId === 'adminStudents') loadStudents();
     else if (sectionId === 'adminTeachers') loadTeachers();
+    else if (sectionId === 'adminAccountants') loadAccountants();
     else if (sectionId === 'adminFees') loadFees();
     else if (sectionId === 'adminAttendance') loadAttendanceRecords();
     else if (sectionId === 'adminResults') loadResults();
@@ -249,6 +280,8 @@ function logout() {
     const landingPage = document.getElementById('landingPage');
     if (landingPage) landingPage.style.display = 'block';
     document.getElementById('loginPage').style.display = 'none';
+    const registerPage = document.getElementById('registerPage');
+    if (registerPage) registerPage.style.display = 'none';
     const adminDash = document.getElementById('adminDashboard');
     const teacherDash = document.getElementById('teacherDashboard');
     const studentDash = document.getElementById('studentDashboard');
@@ -401,6 +434,10 @@ function switchLoginPortal(portalType) {
             if (document.getElementById('forgotNewPass')) document.getElementById('forgotNewPass').removeAttribute('required');
 
             if (document.getElementById('forgotBtn')) document.getElementById('forgotBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Send Reset Link';
+
+            // Show Register School link for admin
+            const regLink = document.getElementById('registerSchoolLink');
+            if (regLink) regLink.style.display = 'inline';
         } else {
             if (cardStaff) cardStaff.classList.add('active');
 
@@ -427,6 +464,10 @@ function switchLoginPortal(portalType) {
             if (document.getElementById('forgotNewPass')) document.getElementById('forgotNewPass').setAttribute('required', 'true');
 
             if (document.getElementById('forgotBtn')) document.getElementById('forgotBtn').innerHTML = '<i class="fas fa-key"></i> Reset Password Now';
+
+            // Hide Register School link for staff
+            const regLink = document.getElementById('registerSchoolLink');
+            if (regLink) regLink.style.display = 'none';
         }
     } catch (err) {
         console.error('Error in switchLoginPortal:', err);
@@ -451,13 +492,27 @@ function showSection(section) {
 
 function showLoginPanel() {
     document.getElementById('landingPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'none';
     document.getElementById('loginPage').style.display = 'flex';
     showSection('login');
 }
 
 function showLandingPage() {
     document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'none';
     document.getElementById('landingPage').style.display = 'block';
+}
+
+function showRegisterPage() {
+    document.getElementById('landingPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('registerPage').style.display = 'flex';
+}
+
+function showLoginFromRegister() {
+    document.getElementById('registerPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    showSection('login');
 }
 
 function showRegisterSchool(e) {
@@ -515,8 +570,8 @@ async function handleRegisterSchool(e) {
         if (!res.ok) {
             alert(result.msg || 'Registration failed');
         } else {
-            alert('School registered! You can now login.');
-            showSection('login');
+            alert('School registered successfully! You can now login.');
+            showLoginFromRegister();
         }
     } catch (err) {
         alert('Server error');
@@ -774,6 +829,56 @@ async function deleteTeacher(id) {
     showToast('Teacher removed');
     loadTeachers();
 }
+
+// ========== ACCOUNTANTS MANAGEMENT ==========
+async function loadAccountants() {
+    const accountants = await api('/api/accountants');
+    if (!accountants) return;
+
+    document.getElementById('accountantsTable').innerHTML = accountants.length ? accountants.map(a => `
+        <tr>
+            <td><strong>${a.employeeId}</strong></td>
+            <td>${a.name}</td>
+            <td>${a.phone}</td>
+            <td>${a.email || '-'}</td>
+            <td>
+                <button class="btn btn-sm btn-danger" onclick="deleteAccountant('${a._id}')" title="Delete"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>
+    `).join('') : '<tr><td colspan="5" class="text-center" style="padding:32px;color:var(--gray-400)">No accountants found</td></tr>';
+}
+
+async function handleAddAccountant(e) {
+    if (e) e.preventDefault();
+    const data = {
+        name: document.getElementById('aName').value,
+        employeeId: document.getElementById('aEmpId').value,
+        address: document.getElementById('aAddress').value,
+        phone: document.getElementById('aPhone').value,
+        email: document.getElementById('aEmail').value
+    };
+
+    const res = await api('/api/accountants', 'POST', data);
+    if (res && res.accountant) {
+        showToast('Accountant added successfully!');
+        closeModal('addAccountantModal');
+        document.getElementById('addAccountantForm').reset();
+        loadAccountants();
+    } else {
+        showToast(res?.msg || 'Error adding accountant', 'error');
+    }
+}
+
+async function deleteAccountant(id) {
+    if (!confirm('Are you sure you want to remove this accountant?')) return;
+
+    const result = await api(`/api/accountants/${id}`, 'DELETE');
+    if (result) {
+        showToast('Accountant removed');
+        loadAccountants();
+    }
+}
+
 
 // ========== FEES MANAGEMENT ==========
 async function loadFees() {

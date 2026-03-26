@@ -26,7 +26,7 @@ router.post('/', auth, async (req, res) => {
     try {
         if (req.user.role !== 'admin') return res.status(403).json({ msg: 'Not authorized' });
         let employeeId = req.body.employeeId ? req.body.employeeId.trim() : 'ACC' + Math.floor(10000 + Math.random() * 90000);
-        
+
         const existing = await Accountant.findOne({ employeeId, schoolId: req.schoolId });
         if (existing) return res.status(400).json({ msg: 'Employee ID already exists' });
 
@@ -39,7 +39,7 @@ router.post('/', auth, async (req, res) => {
 
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(employeeId, salt);
-        
+
         const user = new User({
             username: employeeId,
             password: hashedPassword,
@@ -55,6 +55,24 @@ router.post('/', auth, async (req, res) => {
         await accountant.save();
 
         res.json({ msg: 'Accountant added', accountant });
+    } catch (err) {
+        res.status(500).json({ msg: 'Server error' });
+    }
+});
+
+// @route   DELETE /api/accountants/:id
+// @desc    Delete accountant (admin only)
+router.delete('/:id', auth, async (req, res) => {
+    try {
+        if (req.user.role !== 'admin') return res.status(403).json({ msg: 'Not authorized' });
+
+        const accountant = await Accountant.findOne({ _id: req.params.id, schoolId: req.schoolId });
+        if (!accountant) return res.status(404).json({ msg: 'Accountant not found' });
+
+        await User.findOneAndDelete({ profileId: accountant._id, schoolId: req.schoolId });
+        await Accountant.findOneAndDelete({ _id: accountant._id });
+
+        res.json({ msg: 'Accountant removed' });
     } catch (err) {
         res.status(500).json({ msg: 'Server error' });
     }

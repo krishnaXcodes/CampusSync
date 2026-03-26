@@ -60,80 +60,248 @@ app.get('/api/fees/receipt/:feeId', auth, schoolFilter, async (req, res) => {
 
         const school = await School.findById(req.schoolId);
 
-        const doc = new PDFDocument({ margin: 50, size: 'A4' });
+        const doc = new PDFDocument({
+            margin: 0,
+            size: 'A4',
+            info: { Title: 'Fee Receipt — Vidya HMS' }
+        });
+
         res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', `attachment; filename=receipt_${fee._id}.pdf`);
+        res.setHeader('Content-Disposition',
+            `attachment; filename="VidyaHMS-Receipt-${fee._id.toString().slice(-8).toUpperCase()}.pdf"`
+        );
         doc.pipe(res);
 
-        // Header
-        const schoolName = school ? school.schoolName : 'School Management System';
-        doc.fontSize(22).font('Helvetica-Bold').text(schoolName, { align: 'center' });
-        let addressParts = [];
-        if (school && school.schoolAddress) addressParts.push(school.schoolAddress);
-        if (school && school.city) addressParts.push(school.city);
-        if (school && school.state) addressParts.push(school.state);
-        const schoolAddress = addressParts.length > 0 ? addressParts.join(', ') : 'City, State';
-        doc.fontSize(11).font('Helvetica').text(schoolAddress, { align: 'center' });
-        const schoolContact = school ? `Phone: ${school.schoolPhone || '+91-XXXXXXXXXX'} | Email: ${school.schoolEmail || 'info@school.com'}` : 'Phone: +91-XXXXXXXXXX | Email: info@school.com';
-        doc.fontSize(10).text(schoolContact, { align: 'center' });
-        doc.moveDown(0.5);
-        doc.strokeColor('#2563eb').lineWidth(2).moveTo(50, doc.y).lineTo(545, doc.y).stroke();
-        doc.moveDown(1);
+        const W = 595.28;  // A4 width in points
+        const H = 841.89; // A4 height in points
+        const PURPLE = '#4C3BCF';
+        const DARK = '#1E1B4B';
+        const LIGHT = '#F0EEFF';
+        const GRAY = '#6B7280';
+        const WHITE = '#FFFFFF';
+        const GREEN = '#16A34A';
 
-        // Title
-        doc.fontSize(16).font('Helvetica-Bold').fillColor('#2563eb').text('FEE RECEIPT', { align: 'center' });
-        doc.moveDown(1);
+        // ─── HEADER BAND ─────────────────────────────────
+        // Dark purple top band
+        doc.rect(0, 0, W, 130).fill(DARK);
 
-        // Receipt Info
-        doc.fontSize(10).font('Helvetica').fillColor('#333');
-        doc.text(`Receipt No: ${fee._id.toString().slice(-8).toUpperCase()}`, 50);
-        doc.text(`Date: ${new Date(fee.paidDate || fee.createdAt).toLocaleDateString('en-IN')}`, 350, doc.y - 12);
-        doc.moveDown(1);
+        // Decorative circles for depth
+        doc.circle(W - 60, -20, 100).fill('#2D2A6E').stroke();
+        doc.circle(W - 30, 130, 60).fill('#2D2A6E').stroke();
+        doc.circle(50, 140, 70).fill('#2D2A6E').stroke();
 
-        // Student Details Box
-        const boxTop = doc.y;
-        doc.rect(50, boxTop, 495, 80).fillAndStroke('#f0f4ff', '#2563eb');
-        doc.fillColor('#333').fontSize(10);
-        doc.text(`Student Name: ${fee.student ? fee.student.name : 'N/A'}`, 65, boxTop + 12);
-        doc.text(`Class: ${fee.student ? fee.student.class : 'N/A'} | Section: ${fee.student ? fee.student.section : 'N/A'}`, 65, boxTop + 30);
-        doc.text(`Roll No: ${fee.student ? fee.student.rollNumber : 'N/A'}`, 65, boxTop + 48);
-        doc.text(`Admission No: ${fee.student ? fee.student.admissionNumber : 'N/A'}`, 300, boxTop + 48);
-        doc.moveDown(4);
+        // School logo circle placeholder
+        doc.circle(70, 65, 35)
+            .fill(PURPLE);
+        doc.fontSize(22)
+            .fillColor(WHITE)
+            .font('Helvetica-Bold')
+            .text('🏫', 52, 50, { width: 40, align: 'center' });
 
-        // Fee Table
-        const tableTop = doc.y + 10;
-        doc.rect(50, tableTop, 495, 25).fillAndStroke('#2563eb', '#2563eb');
-        doc.fillColor('#fff').fontSize(10).font('Helvetica-Bold');
-        doc.text('Description', 65, tableTop + 7);
-        doc.text('Month', 250, tableTop + 7);
-        doc.text('Amount', 400, tableTop + 7);
+        // School Name
+        doc.fontSize(20)
+            .fillColor(WHITE)
+            .font('Helvetica-Bold')
+            .text(
+                school ? school.schoolName.toUpperCase() : 'SCHOOL NAME',
+                115, 30, { width: 380 }
+            );
 
-        const row1 = tableTop + 30;
-        doc.rect(50, row1, 495, 25).stroke('#ddd');
-        doc.fillColor('#333').font('Helvetica');
-        doc.text(fee.feeType || 'Tuition Fee', 65, row1 + 7);
-        doc.text(fee.month || 'N/A', 250, row1 + 7);
-        doc.text(`Rs. ${fee.amount}`, 400, row1 + 7);
+        // School address & contact
+        doc.fontSize(9)
+            .fillColor('rgba(255,255,255,0.7)')
+            .font('Helvetica')
+            .text(
+                school ? school.schoolAddress : 'School Address',
+                115, 58, { width: 380 }
+            );
+        doc.text(
+            `Phone: ${school?.schoolPhone || 'N/A'}   |   Email: ${school?.schoolEmail || 'N/A'}`,
+            115, 72, { width: 380 }
+        );
 
-        const totalRow = row1 + 30;
-        doc.rect(50, totalRow, 495, 30).fillAndStroke('#f0f4ff', '#2563eb');
-        doc.fillColor('#2563eb').font('Helvetica-Bold').fontSize(12);
-        doc.text('Total Amount:', 250, totalRow + 8);
-        doc.text(`Rs. ${fee.amount}`, 400, totalRow + 8);
+        // "VIDYA HMS" small branding on right
+        doc.fontSize(8)
+            .fillColor('rgba(255,255,255,0.4)')
+            .font('Helvetica-Bold')
+            .text('POWERED BY VIDYA HMS', W - 180, 112, { width: 160, align: 'right' });
 
-        doc.moveDown(6);
-        doc.fillColor('#333').fontSize(10).font('Helvetica');
-        doc.text(`Payment Status: ${fee.status.toUpperCase()}`, 50);
-        doc.text(`Payment Method: ${fee.paymentMethod || 'Cash'}`, 300, doc.y - 12);
-        doc.moveDown(3);
+        // ─── RECEIPT TITLE BAND ───────────────────────────
+        doc.rect(0, 130, W, 44).fill(PURPLE);
 
-        // Footer
-        doc.fontSize(9).fillColor('#888').text('This is a computer-generated receipt.', 50, 720, { align: 'center' });
-        doc.text('School Management System, City, State', { align: 'center' });
+        doc.fontSize(16)
+            .fillColor(WHITE)
+            .font('Helvetica-Bold')
+            .text('FEE PAYMENT RECEIPT', 0, 143, { width: W, align: 'center' });
+
+        // ─── RECEIPT META (No & Date) ─────────────────────
+        const receiptNo = fee._id.toString().slice(-8).toUpperCase();
+        const issueDate = new Date(fee.paidDate || fee.createdAt)
+            .toLocaleDateString('en-IN', {
+                day: '2-digit', month: 'long', year: 'numeric'
+            });
+
+        doc.rect(0, 174, W, 38).fill('#FAFAFA');
+
+        doc.fontSize(10)
+            .fillColor(GRAY)
+            .font('Helvetica')
+            .text('Receipt No:', 50, 185);
+        doc.fontSize(10)
+            .fillColor(DARK)
+            .font('Helvetica-Bold')
+            .text(`RCP-${receiptNo}`, 120, 185);
+
+        doc.fontSize(10)
+            .fillColor(GRAY)
+            .font('Helvetica')
+            .text('Date of Issue:', W - 230, 185);
+        doc.fontSize(10)
+            .fillColor(DARK)
+            .font('Helvetica-Bold')
+            .text(issueDate, W - 150, 185);
+
+        doc.rect(0, 212, W, 1).fill('#E5E7EB');
+
+        // ─── STUDENT DETAILS BOX ─────────────────────────
+        // Light purple background box
+        doc.rect(40, 228, W - 80, 110)
+            .fill(LIGHT)
+            .stroke(PURPLE);
+
+        doc.fontSize(9)
+            .fillColor(PURPLE)
+            .font('Helvetica-Bold')
+            .text('STUDENT DETAILS', 56, 238);
+
+        doc.rect(56, 250, W - 112, 1).fill(PURPLE);
+
+        // Left column
+        const s = fee.student;
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Student Name', 56, 260);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(s?.name || 'N/A', 56, 275);
+
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Father\'s Name', 56, 298);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(s?.fatherName || 'N/A', 56, 313);
+
+        // Middle column
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Class & Section', 220, 260);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(`Class ${s?.class || 'N/A'} — Section ${s?.section || 'N/A'}`, 220, 275);
+
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Roll Number', 220, 298);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(s?.rollNumber || 'N/A', 220, 313);
+
+        // Right column
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Admission No', 390, 260);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(s?.admissionNumber || 'N/A', 390, 275);
+
+        doc.fontSize(10).fillColor(GRAY).font('Helvetica').text('Academic Year', 390, 298);
+        doc.fontSize(11).fillColor(DARK).font('Helvetica-Bold')
+            .text(fee.year ? `${fee.year - 1}-${fee.year}` : '2025-26', 390, 313);
+
+        // ─── FEE TABLE ────────────────────────────────────
+        // Table header
+        doc.rect(40, 358, W - 80, 32).fill(PURPLE);
+
+        doc.fontSize(10).fillColor(WHITE).font('Helvetica-Bold')
+            .text('DESCRIPTION', 56, 369);
+        doc.text('MONTH', 270, 369);
+        doc.text('YEAR', 370, 369);
+        doc.text('AMOUNT', 460, 369);
+
+        // Table row 1
+        doc.rect(40, 390, W - 80, 34).fill('#FAFAFA').stroke('#E5E7EB');
+
+        doc.fontSize(11).fillColor(DARK).font('Helvetica')
+            .text(fee.feeType || 'Tuition Fee', 56, 401);
+        doc.text(fee.month || 'N/A', 270, 401);
+        doc.text(String(fee.year || 2025), 370, 401);
+        doc.font('Helvetica-Bold')
+            .text(`₹ ${fee.amount?.toLocaleString('en-IN') || '0'}`, 460, 401);
+
+        // Total row
+        doc.rect(40, 424, W - 80, 38).fill(LIGHT).stroke(PURPLE);
+
+        doc.fontSize(12).fillColor(PURPLE).font('Helvetica-Bold')
+            .text('TOTAL AMOUNT', 270, 437);
+        doc.fontSize(14).fillColor(PURPLE).font('Helvetica-Bold')
+            .text(`₹ ${fee.amount?.toLocaleString('en-IN') || '0'}`, 450, 435);
+
+        // ─── PAYMENT INFO ROW ────────────────────────────
+        doc.rect(40, 476, (W - 80) / 2 - 5, 48).fill('#F0FDF4').stroke('#16A34A');
+        doc.rect(40 + (W - 80) / 2 + 5, 476, (W - 80) / 2 - 5, 48)
+            .fill('#EFF6FF').stroke('#2563EB');
+
+        // Payment Status
+        doc.fontSize(9).fillColor(GRAY).font('Helvetica')
+            .text('PAYMENT STATUS', 56, 484);
+        const statusColor = fee.status === 'Paid' ? GREEN :
+            fee.status === 'Overdue' ? '#DC2626' : '#D97706';
+        doc.fontSize(14).fillColor(statusColor).font('Helvetica-Bold')
+            .text(fee.status?.toUpperCase() || 'PENDING', 56, 497);
+
+        // Payment Method
+        const midX = 40 + (W - 80) / 2 + 20;
+        doc.fontSize(9).fillColor(GRAY).font('Helvetica')
+            .text('PAYMENT METHOD', midX, 484);
+        doc.fontSize(14).fillColor('#2563EB').font('Helvetica-Bold')
+            .text(fee.paymentMethod?.toUpperCase() || 'CASH', midX, 497);
+
+        // ─── PAID STAMP (if paid) ─────────────────────────
+        if (fee.status === 'Paid') {
+            doc.save();
+            doc.translate(W - 130, 390);
+            doc.rotate(-25);
+            doc.roundedRect(-50, -22, 100, 44, 6)
+                .stroke(GREEN);
+            doc.roundedRect(-48, -20, 96, 40, 5)
+                .stroke(GREEN);
+            doc.fontSize(22).fillColor(GREEN).font('Helvetica-Bold')
+                .text('PAID', -36, -12, { width: 72, align: 'center' });
+            doc.restore();
+        }
+
+        // ─── DIVIDER ─────────────────────────────────────
+        doc.rect(40, 542, W - 80, 1).fill('#E5E7EB');
+
+        // ─── SIGNATURE SECTION ───────────────────────────
+        // Left signature
+        doc.rect(56, 590, 140, 1).fill(DARK);
+        doc.fontSize(9).fillColor(GRAY).font('Helvetica')
+            .text('Accountant Signature', 56, 596);
+
+        // Right signature  
+        doc.rect(W - 196, 590, 140, 1).fill(DARK);
+        doc.fontSize(9).fillColor(GRAY).font('Helvetica')
+            .text('Principal Signature', W - 196, 596);
+
+        // ─── FOOTER ──────────────────────────────────────
+        doc.rect(0, H - 60, W, 60).fill(DARK);
+
+        doc.fontSize(8).fillColor('rgba(255,255,255,0.6)').font('Helvetica')
+            .text(
+                'This is a computer-generated receipt and does not require a physical signature.',
+                0, H - 44, { width: W, align: 'center' }
+            );
+        doc.fontSize(8).fillColor('rgba(255,255,255,0.4)').font('Helvetica-Bold')
+            .text(
+                `${school?.schoolName || 'School'} — Powered by Vidya HMS © ${new Date().getFullYear()}`,
+                0, H - 28, { width: W, align: 'center' }
+            );
+
+        // ─── OUTER BORDER ────────────────────────────────
+        doc.rect(15, 15, W - 30, H - 30)
+            .stroke('#E5E7EB');
 
         doc.end();
+
     } catch (err) {
-        console.error(err);
+        console.error('PDF Error:', err);
         res.status(500).json({ msg: 'Error generating receipt' });
     }
 });

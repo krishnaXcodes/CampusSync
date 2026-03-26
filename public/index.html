@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" href="images/school-logo.png">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -28,17 +29,16 @@
                     </div>
                 </div>
                 <nav class="landing-nav">
-                    <a href="#" class="active">Home</a>
-                    <a href="#">Features</a>
-                    <a href="#">Pricing</a>
-                    <a href="#">About</a>
-                    <a href="#">Contact</a>
+                    <a href="#landingPage" class="active">Home</a>
+                    <a href="#featuresSection">Features</a>
+                    <a href="#aboutSection">About</a>
+                    <a href="#contactSection">Contact</a>
                 </nav>
                 <div class="landing-header-btns">
                     <button class="btn btn-outline" style="border-radius:100px; padding:10px 24px; font-weight:600;"
                         onclick="showLoginPanel()">Login</button>
                     <button class="btn btn-primary" style="border-radius:100px; padding:10px 24px; font-weight:600;"
-                        onclick="showLoginPanel(); showSection('registerSchool');">Start Free Trial</button>
+                        onclick="showRegisterPage()">Start Free Trial</button>
                 </div>
             </div>
         </header>
@@ -61,10 +61,10 @@
                 <div class="hero-actions">
                     <button class="btn btn-primary"
                         style="margin-right:16px; border-radius:100px; padding:14px 28px; font-size:16px; border:none; box-shadow:0 4px 15px rgba(37,99,235,0.3); cursor:pointer; color:white; background:linear-gradient(135deg,var(--primary-500),var(--primary-600));"
-                        onclick="showLoginPanel(); showSection('registerSchool');">Start Free Demo</button>
+                        onclick="showRegisterPage()">Start Free Demo</button>
                     <button class="btn btn-outline"
                         style="border-radius:100px; padding:14px 28px; font-size:16px; border:2px solid var(--gray-200); background:white; color:var(--gray-700); cursor:pointer;"
-                        onclick="showLoginPanel(); showSection('registerSchool');"><i class="fas fa-headset"></i> Book a
+                        onclick="showRegisterPage()"><i class="fas fa-headset"></i> Book a
                         Demo</button>
                 </div>
             </div>
@@ -73,48 +73,304 @@
             </div>
         </section>
 
-        <section class="landing-features container">
+        <section class="landing-features container" id="featuresSection">
             <h2 class="features-title">Everything You Need to Run Your School Digitally</h2>
             <div class="features-layout">
                 <div class="features-grid">
                     <div class="feature-card">
                         <div class="feature-icon bg-blue"><i class="fas fa-laptop-code"></i></div>
                         <h3>Smart Dashboard</h3>
+                        <p class="feature-desc">Real-time stats, charts & quick actions at a glance</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon bg-yellow"><i class="fas fa-sack-dollar"></i></div>
                         <h3>Fee Management</h3>
+                        <p class="feature-desc">Track payments, generate PDF receipts & manage dues</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon bg-green"><i class="fas fa-clipboard-user"></i></div>
                         <h3>Attendance</h3>
+                        <p class="feature-desc">Mark & track daily attendance for all classes</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon bg-green-alt"><i class="fas fa-file-signature"></i></div>
                         <h3>Result Management</h3>
+                        <p class="feature-desc">Upload marks, auto-calculate grades & percentages</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon bg-blue-alt"><i class="fas fa-chalkboard-teacher"></i></div>
                         <h3>Teacher Panel</h3>
+                        <p class="feature-desc">Dedicated portal for teachers to manage classes</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon bg-orange"><i class="fas fa-file-invoice-dollar"></i></div>
                         <h3>Accountant Panel</h3>
+                        <p class="feature-desc">Financial overview, fee collection & reports</p>
                     </div>
                 </div>
                 <div class="features-illustration">
-                    <img src="images/school-building.png" alt="School Mascot">
+                    <img src="images/school-building.png" alt="School"
+                        style="background:white; border-radius:16px; padding:8px;">
                 </div>
             </div>
         </section>
 
-        <!-- Decorative bg blur for landing -->
-        <div
-            style="position:absolute; top:-200px; left:-200px; width:600px; height:600px; background:radial-gradient(circle, rgba(59,130,246,0.1), transparent 70%); z-index:-1; pointer-events:none;">
-        </div>
-        <div
-            style="position:absolute; bottom:0; right:-200px; width:800px; height:800px; background:radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%); z-index:-1; pointer-events:none;">
-        </div>
+        <!-- ========== ABOUT SECTION ========== -->
+        <section id="aboutSection" style="padding:80px 0; position:relative;">
+            <div class="container" style="max-width:1100px; margin:0 auto; padding:0 24px;">
+                <div style="text-align:center; margin-bottom:48px;">
+                    <h2
+                        style="font-family:'Outfit',sans-serif; font-size:36px; font-weight:800; color:var(--gray-900); margin-bottom:12px;">
+                        About Vidya HMS</h2>
+                    <div
+                        style="width:60px; height:4px; background:linear-gradient(135deg,var(--primary-500),var(--primary-600)); margin:0 auto 20px; border-radius:4px;">
+                    </div>
+                    <p style="color:var(--gray-600); font-size:17px; max-width:650px; margin:0 auto; line-height:1.8;">
+                        Vidya HMS is a modern, cloud-based school management system designed to simplify administration
+                        for schools of all sizes. From fee collection to attendance tracking, we handle the paperwork so
+                        educators can focus on what matters most — teaching.</p>
+                </div>
+                <div
+                    style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px; margin-top:40px;">
+                    <div
+                        style="text-align:center; padding:32px 24px; background:white; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.3s;">
+                        <div
+                            style="width:56px; height:56px; background:var(--primary-50); border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                            <i class="fas fa-school" style="font-size:24px; color:var(--primary-600);"></i>
+                        </div>
+                        <h3
+                            style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:800; color:var(--gray-900);">
+                            50+</h3>
+                        <p style="color:var(--gray-500); font-size:14px; margin-top:4px;">Schools Registered</p>
+                    </div>
+                    <div
+                        style="text-align:center; padding:32px 24px; background:white; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.3s;">
+                        <div
+                            style="width:56px; height:56px; background:#ecfdf5; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                            <i class="fas fa-user-graduate" style="font-size:24px; color:var(--accent-emerald);"></i>
+                        </div>
+                        <h3
+                            style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:800; color:var(--gray-900);">
+                            5,000+</h3>
+                        <p style="color:var(--gray-500); font-size:14px; margin-top:4px;">Students Managed</p>
+                    </div>
+                    <div
+                        style="text-align:center; padding:32px 24px; background:white; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.3s;">
+                        <div
+                            style="width:56px; height:56px; background:#faf5ff; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                            <i class="fas fa-chalkboard-teacher"
+                                style="font-size:24px; color:var(--accent-violet);"></i>
+                        </div>
+                        <h3
+                            style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:800; color:var(--gray-900);">
+                            500+</h3>
+                        <p style="color:var(--gray-500); font-size:14px; margin-top:4px;">Teachers Onboarded</p>
+                    </div>
+                    <div
+                        style="text-align:center; padding:32px 24px; background:white; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.3s;">
+                        <div
+                            style="width:56px; height:56px; background:#fff7ed; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                            <i class="fas fa-clock" style="font-size:24px; color:var(--accent-orange);"></i>
+                        </div>
+                        <h3
+                            style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:800; color:var(--gray-900);">
+                            24/7</h3>
+                        <p style="color:var(--gray-500); font-size:14px; margin-top:4px;">Cloud Availability</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT SECTION ========== -->
+        <section id="contactSection"
+            style="padding:80px 0; background:linear-gradient(180deg,#f8fafc,#eef2ff); position:relative;">
+            <div class="container" style="max-width:1100px; margin:0 auto; padding:0 24px;">
+                <div style="text-align:center; margin-bottom:48px;">
+                    <h2
+                        style="font-family:'Outfit',sans-serif; font-size:36px; font-weight:800; color:var(--gray-900); margin-bottom:12px;">
+                        Get in Touch</h2>
+                    <div
+                        style="width:60px; height:4px; background:linear-gradient(135deg,var(--primary-500),var(--primary-600)); margin:0 auto 20px; border-radius:4px;">
+                    </div>
+                    <p style="color:var(--gray-600); font-size:17px; max-width:500px; margin:0 auto;">Have questions?
+                        We'd love to hear from you.</p>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;">
+                    <!-- Standard Contact Form -->
+                    <div
+                        style="background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+                        <div style="padding:32px 28px;">
+                            <h3
+                                style="font-family:'Outfit',sans-serif; font-size:24px; font-weight:700; color:var(--gray-900); margin-bottom:8px;">
+                                Send us a Message</h3>
+                            <p style="color:var(--gray-500); font-size:14px; margin-bottom:24px;">Fill out the form
+                                below and our team will get back to you shortly.</p>
+                            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                                <div style="margin-bottom:20px;">
+                                    <label
+                                        style="font-family:'Outfit',sans-serif; font-size:14px; color:var(--gray-700); display:block; margin-bottom:8px; font-weight:500;">
+                                        School or Admin Name <span style="color:#ef4444;">*</span></label>
+                                    <input type="text" id="contactName" placeholder="e.g. DAV Public School" required
+                                        style="width:100%; padding:14px 18px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; color:var(--gray-900); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:all 0.3s; box-sizing:border-box;"
+                                        onfocus="this.style.borderColor='var(--primary-500)'; this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'"
+                                        onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'">
+                                </div>
+                                <div style="margin-bottom:20px;">
+                                    <label
+                                        style="font-family:'Outfit',sans-serif; font-size:14px; color:var(--gray-700); display:block; margin-bottom:8px; font-weight:500;">
+                                        Contact Email <span style="color:#ef4444;">*</span></label>
+                                    <input type="email" id="contactEmail" placeholder="principal@school.com" required
+                                        style="width:100%; padding:14px 18px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; color:var(--gray-900); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:all 0.3s; box-sizing:border-box;"
+                                        onfocus="this.style.borderColor='var(--primary-500)'; this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'"
+                                        onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'">
+                                </div>
+                                <div style="margin-bottom:24px;">
+                                    <label
+                                        style="font-family:'Outfit',sans-serif; font-size:14px; color:var(--gray-700); display:block; margin-bottom:8px; font-weight:500;">
+                                        How can we help? <span style="color:#ef4444;">*</span></label>
+                                    <textarea id="contactMessage" rows="4"
+                                        placeholder="e.g. We have 500+ students and need..." required
+                                        style="width:100%; padding:14px 18px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; color:var(--gray-900); font-family:'Outfit',sans-serif; font-size:14px; outline:none; resize:vertical; transition:all 0.3s; box-sizing:border-box;"
+                                        onfocus="this.style.borderColor='var(--primary-500)'; this.style.boxShadow='0 0 0 3px rgba(37,99,235,0.1)'"
+                                        onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"></textarea>
+                                </div>
+                                <button type="submit" id="contactSendBtn"
+                                    style="width:100%; padding:14px 32px; background:linear-gradient(135deg,var(--primary-500),var(--primary-600)); border:none; border-radius:10px; color:white; font-family:'Outfit',sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.3s; box-shadow:0 6px 16px rgba(37,99,235,0.25);"
+                                    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(37,99,235,0.35)'"
+                                    onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 6px 16px rgba(37,99,235,0.25)'">
+                                    <i class="fas fa-paper-plane" style="margin-right:8px;"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info Cards -->
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div style="background:white; padding:28px 24px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); display:flex; align-items:center; gap:20px; transition:transform 0.2s;"
+                            onmouseover="this.style.transform='translateX(6px)'"
+                            onmouseout="this.style.transform='translateX(0)'">
+                            <div
+                                style="width:52px; height:52px; background:linear-gradient(135deg,var(--primary-500),var(--primary-600)); border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 20px rgba(79,70,229,0.25);">
+                                <i class="fas fa-envelope" style="font-size:20px; color:white;"></i>
+                            </div>
+                            <div>
+                                <h4
+                                    style="font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:var(--gray-900); margin:0 0 4px;">
+                                    Email Us</h4>
+                                <p style="color:var(--gray-500); font-size:14px; margin:0;">krishnagopal102006@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                        <div style="background:white; padding:28px 24px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); display:flex; align-items:center; gap:20px; transition:transform 0.2s;"
+                            onmouseover="this.style.transform='translateX(6px)'"
+                            onmouseout="this.style.transform='translateX(0)'">
+                            <div
+                                style="width:52px; height:52px; background:linear-gradient(135deg,var(--accent-emerald),var(--accent-teal)); border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 20px rgba(16,185,129,0.25);">
+                                <i class="fas fa-phone" style="font-size:20px; color:white;"></i>
+                            </div>
+                            <div>
+                                <h4
+                                    style="font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:var(--gray-900); margin:0 0 4px;">
+                                    Call Us</h4>
+                                <p style="color:var(--gray-500); font-size:14px; margin:0;">+91 9876543210</p>
+                            </div>
+                        </div>
+                        <div style="background:white; padding:28px 24px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); display:flex; align-items:center; gap:20px; transition:transform 0.2s;"
+                            onmouseover="this.style.transform='translateX(6px)'"
+                            onmouseout="this.style.transform='translateX(0)'">
+                            <div
+                                style="width:52px; height:52px; background:linear-gradient(135deg,var(--accent-violet),#7c3aed); border-radius:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 20px rgba(139,92,246,0.25);">
+                                <i class="fas fa-map-marker-alt" style="font-size:20px; color:white;"></i>
+                            </div>
+                            <div>
+                                <h4
+                                    style="font-family:'Outfit',sans-serif; font-size:15px; font-weight:700; color:var(--gray-900); margin:0 0 4px;">
+                                    Location</h4>
+                                <p style="color:var(--gray-500); font-size:14px; margin:0;">Bihar, India</p>
+                            </div>
+                        </div>
+                        <div
+                            style="background:linear-gradient(135deg,var(--primary-500),var(--primary-600)); padding:28px 24px; border-radius:16px; text-align:center; box-shadow:0 8px 24px rgba(79,70,229,0.3); margin-top:4px;">
+                            <h4
+                                style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:700; color:white; margin:0 0 8px;">
+                                Ready to get started?</h4>
+                            <p style="color:rgba(255,255,255,0.8); font-size:13px; margin:0 0 16px; line-height:1.6;">
+                                Register your school and start managing everything digitally — for free!</p>
+                            <button onclick="showRegisterPage()"
+                                style="padding:10px 24px; background:white; border:none; border-radius:100px; color:var(--primary-600); font-weight:700; font-size:14px; cursor:pointer; transition:transform 0.2s;"
+                                onmouseover="this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <i class="fas fa-rocket" style="margin-right:6px;"></i> Start Free Trial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FOOTER ========== -->
+        <footer style="background:linear-gradient(180deg,#0f172a,#1e293b); padding:48px 0 24px; position:relative;">
+            <div class="container" style="max-width:1100px; margin:0 auto; padding:0 24px;">
+                <div
+                    style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:40px; margin-bottom:40px;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                            <img src="images/school-logo.png" alt="Logo" width="36" height="36"
+                                style="border-radius:8px;">
+                            <h3 style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:800; color:white;">
+                                VIDYA HMS</h3>
+                        </div>
+                        <p style="color:var(--gray-400); font-size:13px; line-height:1.7;">Smart School Management
+                            System for modern educational institutions. Simplify administration, empower educators.</p>
+                    </div>
+                    <div>
+                        <h4
+                            style="color:white; font-size:14px; font-weight:700; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">
+                            Quick Links</h4>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <a href="#landingPage"
+                                style="color:var(--gray-400); font-size:13px; text-decoration:none; transition:color 0.2s;">Home</a>
+                            <a href="#featuresSection"
+                                style="color:var(--gray-400); font-size:13px; text-decoration:none; transition:color 0.2s;">Features</a>
+                            <a href="#aboutSection"
+                                style="color:var(--gray-400); font-size:13px; text-decoration:none; transition:color 0.2s;">About</a>
+                            <a href="#contactSection"
+                                style="color:var(--gray-400); font-size:13px; text-decoration:none; transition:color 0.2s;">Contact</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4
+                            style="color:white; font-size:14px; font-weight:700; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">
+                            Features</h4>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <span style="color:var(--gray-400); font-size:13px;">Fee Management</span>
+                            <span style="color:var(--gray-400); font-size:13px;">Attendance Tracking</span>
+                            <span style="color:var(--gray-400); font-size:13px;">Result Management</span>
+                            <span style="color:var(--gray-400); font-size:13px;">PDF Receipts</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4
+                            style="color:white; font-size:14px; font-weight:700; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">
+                            Contact</h4>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <span style="color:var(--gray-400); font-size:13px;"><i class="fas fa-envelope"
+                                    style="width:16px; color:var(--primary-400);"></i>
+                                krishnagopal102006@gmail.com</span>
+                            <span style="color:var(--gray-400); font-size:13px;"><i class="fas fa-phone"
+                                    style="width:16px; color:var(--primary-400);"></i> +91 9876543210</span>
+                            <span style="color:var(--gray-400); font-size:13px;"><i class="fas fa-map-marker-alt"
+                                    style="width:16px; color:var(--primary-400);"></i> Bihar, India</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:20px; text-align:center;">
+                    <p style="color:var(--gray-500); font-size:12px;">© 2026 Vidya HMS. All rights reserved. Made with
+                        ❤️ by Gopal Krishna</p>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <!-- ========== LOGIN PAGE ========== -->
@@ -243,7 +499,7 @@
                         <i class="fas fa-sign-in-alt"></i> Sign In
                     </button>
                     <div class="forgot-password-link" style="display: flex; justify-content: space-between;">
-                        <a href="#" onclick="showSection('registerSchool')">Register School</a>
+                        <a href="#" id="registerSchoolLink" onclick="showRegisterPage()">Register School</a>
                         <a href="#" onclick="showSection('forgotPassword')">Forgot Password?</a>
                     </div>
                 </form>
@@ -324,64 +580,102 @@
                     </div>
                 </form>
 
-                <!-- Register School Form -->
-                <form class="login-form" id="registerSchoolSection" class="login-form auth-section"
-                    style="display:none;" onsubmit="handleRegisterSchool(event)">
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== REGISTER SCHOOL PAGE (Separate) ========== -->
+    <div class="login-page" id="registerPage" style="display:none;">
+        <button onclick="showLoginFromRegister()"
+            style="position:absolute; top:24px; left:24px; z-index:100; padding:10px 20px; border-radius:100px; border:none; background:rgba(255,255,255,0.15); color:white; backdrop-filter:blur(8px); cursor:pointer; font-weight:600; display:flex; align-items:center; gap:8px;"><i
+                class="fas fa-arrow-left"></i> Back to Login</button>
+
+        <div class="login-container" style="max-width:520px;">
+            <div class="login-card" style="padding: 40px 36px;">
+                <div class="login-logo">
+                    <div class="school-icon">
+                        <i class="fas fa-school" style="font-size: 2.5rem; color: var(--primary-600)"></i>
+                    </div>
+                    <h1>Register Your School</h1>
+                    <p style="font-style: italic; color: #888; font-size: 0.9rem; margin-top: 5px;">Create your school
+                        account and start managing digitally</p>
+                </div>
+
+                <form class="login-form" onsubmit="handleRegisterSchool(event)">
+                    <p
+                        style="color: rgba(255,255,255,0.5); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 16px;">
+                        <i class="fas fa-building" style="margin-right:6px;"></i> School Details
+                    </p>
+
                     <div class="form-group">
                         <label for="regSchoolName">School Name</label>
                         <div class="input-wrapper">
                             <span class="input-icon"><i class="fas fa-school"></i></span>
-                            <input type="text" id="regSchoolName" placeholder="Enter school name" required>
+                            <input type="text" id="regSchoolName" placeholder="e.g. DAV Public School" required>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="regSchoolEmail">School Email</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon"><i class="fas fa-envelope"></i></span>
-                            <input type="email" id="regSchoolEmail" placeholder="Enter school email" required>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="regSchoolEmail">School Email</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                                <input type="email" id="regSchoolEmail" placeholder="school@email.com" required>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="regSchoolPhone">School Phone</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon"><i class="fas fa-phone"></i></span>
-                            <input type="text" id="regSchoolPhone" placeholder="Enter school phone" required>
+                        <div class="form-group">
+                            <label for="regSchoolPhone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fas fa-phone"></i></span>
+                                <input type="text" id="regSchoolPhone" placeholder="9876543210" required>
+                            </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="regSchoolAddress">School Address</label>
                         <div class="input-wrapper">
                             <span class="input-icon"><i class="fas fa-map-marker-alt"></i></span>
-                            <input type="text" id="regSchoolAddress" placeholder="Enter school address" required>
+                            <input type="text" id="regSchoolAddress" placeholder="Full school address" required>
                         </div>
                     </div>
-                    <hr style="margin: 15px 0;">
-                    <div class="form-group">
-                        <label for="regAdminName">Admin Name</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon"><i class="fas fa-user-tie"></i></span>
-                            <input type="text" id="regAdminName" placeholder="Admin full name" required>
+
+                    <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0; padding-top: 20px;">
+                        <p
+                            style="color: rgba(255,255,255,0.5); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 16px;">
+                            <i class="fas fa-user-shield" style="margin-right:6px;"></i> Admin Account
+                        </p>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label for="regAdminName">Admin Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fas fa-user-tie"></i></span>
+                                <input type="text" id="regAdminName" placeholder="Full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regAdminPassword">Admin Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon"><i class="fas fa-lock"></i></span>
+                                <input type="password" id="regAdminPassword" placeholder="Min 6 characters" required
+                                    minlength="6">
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="regAdminPassword">Admin Password</label>
-                        <div class="input-wrapper">
-                            <span class="input-icon"><i class="fas fa-lock"></i></span>
-                            <input type="password" id="regAdminPassword" placeholder="Set admin password" required
-                                minlength="6">
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-login" id="registerBtn">
+
+                    <button type="submit" class="btn-login" id="registerBtn" style="margin-top:8px;">
                         <i class="fas fa-plus-circle"></i> Register School
                     </button>
                     <div id="registerSuccess"
-                        style="display:none; color: green; text-align: center; margin-top: 10px; font-weight: bold;">
+                        style="display:none; color: #10b981; text-align: center; margin-top: 12px; font-weight: bold;">
                     </div>
-                    <div class="forgot-password-link">
-                        <a href="#" onclick="showSection('login')"><i class="fas fa-arrow-left"></i> Back to Login</a>
+                    <div class="forgot-password-link" style="margin-top:16px;">
+                        <a href="#" onclick="showLoginFromRegister()">Already registered? <strong>Login
+                                here</strong></a>
                     </div>
                 </form>
-
             </div>
         </div>
     </div>
@@ -414,6 +708,10 @@
                     <div class="nav-item" onclick="showAdminSection('adminTeachers', this)">
                         <span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span>
                         Teachers
+                    </div>
+                    <div class="nav-item" onclick="showAdminSection('adminAccountants', this)">
+                        <span class="nav-icon"><i class="fas fa-calculator"></i></span>
+                        Accountants
                     </div>
                     <div class="nav-item" onclick="showAdminSection('adminFees', this)">
                         <span class="nav-icon"><i class="fas fa-rupee-sign"></i></span>
@@ -613,6 +911,34 @@
                                         </tr>
                                     </thead>
                                     <tbody id="teachersTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ADMIN ACCOUNTANTS ===== -->
+                <div class="section-page" id="adminAccountants">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-calculator" style="color:var(--accent-violet)"></i> Accountant
+                                Management</h2>
+                            <button class="btn btn-primary" onclick="openModal('addAccountantModal')"><i
+                                    class="fas fa-plus"></i> Add Accountant</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Emp. ID</th>
+                                            <th>Name</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="accountantsTable"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -1211,6 +1537,43 @@
             </form>
         </div>
     </div>
+    </div>
+
+    <!-- Add Accountant Modal -->
+    <div class="modal-overlay" id="addAccountantModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-calculator" style="color:var(--accent-violet);margin-right:8px;"></i> Add New
+                    Accountant</h2>
+                <button class="modal-close" onclick="closeModal('addAccountantModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addAccountantForm" onsubmit="handleAddAccountant(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Name *</label><input type="text" class="form-control" id="aName"
+                                required></div>
+                        <div class="form-group"><label>Employee ID *</label><input type="text" class="form-control"
+                                id="aEmpId" required placeholder="e.g. ACC2025001"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Address *</label><input type="text" class="form-control"
+                                id="aAddress" required placeholder="Full address"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Phone *</label><input type="tel" class="form-control" id="aPhone"
+                                required></div>
+                        <div class="form-group"><label>Email</label><input type="email" class="form-control"
+                                id="aEmail"></div>
+                    </div>
+                    <div class="modal-footer" style="padding:16px 0 0;border:none;">
+                        <button type="button" class="btn btn-outline"
+                            onclick="closeModal('addAccountantModal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Add
+                            Accountant</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- Add Fee Modal -->
