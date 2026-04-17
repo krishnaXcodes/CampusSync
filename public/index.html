@@ -834,55 +834,108 @@
                     </div>
                 </div>
 
-                <!-- ===== ADMIN STUDENTS ===== -->
+                <!-- ===== ADMIN STUDENTS — STUDENT DIRECTORY ===== -->
                 <div class="section-page" id="adminStudents">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2><i class="fas fa-user-graduate" style="color:var(--primary-500)"></i> Student Management
-                            </h2>
-                            <button class="btn btn-primary" onclick="openModal('addStudentModal')"><i
-                                    class="fas fa-plus"></i> Add Student</button>
+                    <!-- Hero Header -->
+                    <div class="sd-hero">
+                        <div class="sd-hero-left">
+                            <span class="sd-hero-tag">MANAGEMENT</span>
+                            <h1 class="sd-hero-title">Student Directory</h1>
+                            <p class="sd-hero-subtitle">Manage and oversee the academic profile of every scholar within the Vidya ecosystem.</p>
                         </div>
-                        <div class="card-body">
-                            <div class="filter-bar">
-                                <select class="form-control" id="filterStudentClass" onchange="loadStudents()">
-                                    <option value="">All Classes</option>
-                                    <option value="1">Class 1</option>
-                                    <option value="2">Class 2</option>
-                                    <option value="3">Class 3</option>
-                                    <option value="4">Class 4</option>
-                                    <option value="5">Class 5</option>
-                                    <option value="6">Class 6</option>
-                                    <option value="7">Class 7</option>
-                                    <option value="8">Class 8</option>
-                                    <option value="9">Class 9</option>
-                                    <option value="10">Class 10</option>
-                                    <option value="11">Class 11</option>
-                                    <option value="12">Class 12</option>
-                                </select>
-                                <div class="search-input">
-                                    <span class="search-icon"><i class="fas fa-search"></i></span>
-                                    <input type="text" class="form-control" id="searchStudent"
-                                        placeholder="Search student..." oninput="loadStudents()">
+                        <div class="sd-hero-right">
+                            <button class="sd-add-btn" onclick="openModal('addStudentModal')">
+                                <i class="fas fa-plus"></i> Add New Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Bar -->
+                    <div class="sd-filter-card">
+                        <div class="sd-search-wrap">
+                            <i class="fas fa-search sd-search-icon"></i>
+                            <input type="text" class="sd-search-input" id="searchStudent" placeholder="Search by name, ID, or roll number..." oninput="loadStudents()">
+                        </div>
+                        <div class="sd-filter-group">
+                            <select class="sd-filter-select" id="filterStudentClass" onchange="loadStudents()">
+                                <option value="">All Classes</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                            <select class="sd-filter-select" id="filterStudentSection" onchange="loadStudents()">
+                                <option value="">All Sections</option>
+                                <option value="A">Section A</option>
+                                <option value="B">Section B</option>
+                                <option value="C">Section C</option>
+                                <option value="D">Section D</option>
+                            </select>
+                            <button class="sd-filter-icon-btn" title="More Filters" onclick="document.getElementById('filterStudentClass').value='';document.getElementById('filterStudentSection').value='';loadStudents();">
+                                <i class="fas fa-sliders-h"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Student Table Card -->
+                    <div class="sd-table-card">
+                        <div class="sd-table-responsive">
+                            <table class="sd-table">
+                                <thead>
+                                    <tr>
+                                        <th>STUDENT ID</th>
+                                        <th>STUDENT NAME</th>
+                                        <th>CLASS</th>
+                                        <th>ROLL NO.</th>
+                                        <th>FATHER'S NAME</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTable"></tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination -->
+                        <div class="sd-pagination" id="studentsPagination">
+                            <span class="sd-page-info" id="studentsPageInfo">Showing 0 students</span>
+                            <div class="sd-page-controls" id="studentsPageControls"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Cards Row -->
+                    <div class="sd-bottom-cards">
+                        <!-- Academic Performance Card -->
+                        <div class="sd-performance-card">
+                            <h3 class="sd-perf-title">Academic Performance</h3>
+                            <p class="sd-perf-subtitle">Real-time visualization of average grades across all active cohorts for the current academic year.</p>
+                            <div class="sd-perf-chart" id="sdPerfChart">
+                                <div class="sd-bar-group">
+                                    <div class="sd-bar" style="height:55%;" data-label="6th"><div class="sd-bar-fill sd-bar-teal"></div></div>
+                                    <div class="sd-bar" style="height:70%;" data-label="7th"><div class="sd-bar-fill sd-bar-blue"></div></div>
+                                    <div class="sd-bar" style="height:85%;" data-label="8th"><div class="sd-bar-fill sd-bar-indigo"></div></div>
+                                    <div class="sd-bar" style="height:60%;" data-label="9th"><div class="sd-bar-fill sd-bar-sky"></div></div>
+                                    <div class="sd-bar" style="height:50%;" data-label="10th"><div class="sd-bar-fill sd-bar-slate"></div></div>
+                                    <div class="sd-bar" style="height:45%;" data-label="11th"><div class="sd-bar-fill sd-bar-light"></div></div>
+                                    <div class="sd-bar" style="height:40%;" data-label="12th"><div class="sd-bar-fill sd-bar-pale"></div></div>
                                 </div>
                             </div>
-                            <div class="table-responsive">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Adm. No</th>
-                                            <th>Name</th>
-                                            <th>Class</th>
-                                            <th>Section</th>
-                                            <th>Roll No</th>
-                                            <th>Father's Name</th>
-                                            <th>Phone</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="studentsTable"></tbody>
-                                </table>
-                            </div>
+                        </div>
+
+                        <!-- System Alert Card -->
+                        <div class="sd-alert-card">
+                            <span class="sd-alert-tag">SYSTEM ALERT</span>
+                            <h3 class="sd-alert-title" id="sdAlertCount">0 students pending<br>fee clearance</h3>
+                            <a href="#" class="sd-alert-link" onclick="showAdminSection('adminFees', document.querySelector('[onclick*=adminFees]')); return false;">
+                                Review Records <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -611,33 +611,102 @@ async function handleForgotPassword(e) {
     }
 }
 
-// ========== STUDENTS CRUD ==========
+let _sdCurrentPage = 1;
+const _sdPerPage = 8;
+
 async function loadStudents() {
     const cls = document.getElementById('filterStudentClass').value;
     const search = document.getElementById('searchStudent').value;
+    const section = document.getElementById('filterStudentSection') ? document.getElementById('filterStudentSection').value : '';
     let url = '/api/students?';
     if (cls) url += `class=${cls}&`;
+    if (section) url += `section=${section}&`;
     if (search) url += `search=${search}&`;
 
     const students = await api(url);
     if (!students) return;
 
-    document.getElementById('studentsTable').innerHTML = students.length ? students.map(s => `
+    const totalStudents = students.length;
+    const totalPages = Math.ceil(totalStudents / _sdPerPage) || 1;
+    if (_sdCurrentPage > totalPages) _sdCurrentPage = 1;
+    const start = (_sdCurrentPage - 1) * _sdPerPage;
+    const end = start + _sdPerPage;
+    const pageStudents = students.slice(start, end);
+
+    const avatarColors = ['sd-avatar-blue','sd-avatar-purple','sd-avatar-emerald','sd-avatar-rose','sd-avatar-amber','sd-avatar-cyan','sd-avatar-indigo'];
+
+    const tbody = document.getElementById('studentsTable');
+    tbody.innerHTML = pageStudents.length ? pageStudents.map((s, i) => {
+        const initials = s.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        const colorCls = avatarColors[(start + i) % avatarColors.length];
+        const email = s.email || `${s.admissionNumber.toLowerCase()}@student.vidya`;
+        return `
         <tr>
-            <td><strong>${s.admissionNumber}</strong></td>
-            <td>${s.name}</td>
-            <td>Class ${s.class}</td>
-            <td>${s.section}</td>
+            <td><span class="sd-student-id">#${s.admissionNumber}</span></td>
+            <td>
+                <div class="sd-student-info">
+                    <div class="sd-avatar ${colorCls}">${initials}</div>
+                    <div class="sd-student-name-wrap">
+                        <span class="sd-student-name">${s.name}</span>
+                        <span class="sd-student-email">${email}</span>
+                    </div>
+                </div>
+            </td>
+            <td>Grade ${s.class}-${s.section}</td>
             <td>${s.rollNumber}</td>
             <td>${s.fatherName}</td>
-            <td>${s.phone}</td>
+            <td><span class="sd-badge ${s.isActive !== false ? 'sd-badge-active' : 'sd-badge-inactive'}">${s.isActive !== false ? 'ACTIVE' : 'INACTIVE'}</span></td>
             <td>
-                <button class="btn btn-sm btn-outline" onclick="editStudent('${s._id}')" title="Edit"><i class="fas fa-edit"></i></button>
-                <button class="btn btn-sm btn-danger" onclick="deleteStudent('${s._id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                <div class="sd-actions">
+                    <button class="sd-action-btn sd-action-view" onclick="editStudent('${s._id}')" title="View / Edit"><i class="fas fa-eye"></i></button>
+                    <button class="sd-action-btn" onclick="editStudent('${s._id}')" title="Edit"><i class="fas fa-pen"></i></button>
+                    <button class="sd-action-btn sd-action-danger" onclick="deleteStudent('${s._id}')" title="Delete"><i class="fas fa-trash-alt"></i></button>
+                </div>
             </td>
-        </tr>
-    `).join('') : '<tr><td colspan="8" class="text-center" style="padding:32px;color:var(--gray-400)">No students found</td></tr>';
+        </tr>`;
+    }).join('') : `<tr><td colspan="7"><div class="sd-empty-state"><i class="fas fa-user-graduate"></i><p>No students found</p></div></td></tr>`;
+
+    // Pagination info
+    const infoEl = document.getElementById('studentsPageInfo');
+    if (infoEl) {
+        const showStart = totalStudents ? start + 1 : 0;
+        const showEnd = Math.min(end, totalStudents);
+        infoEl.innerHTML = `Showing <strong>${showStart}-${showEnd}</strong> of <strong>${totalStudents.toLocaleString()}</strong> students`;
+    }
+
+    // Pagination controls
+    const ctrlEl = document.getElementById('studentsPageControls');
+    if (ctrlEl) {
+        let pHtml = '';
+        pHtml += `<button class="sd-page-btn" onclick="_sdGoPage(${_sdCurrentPage - 1})" ${_sdCurrentPage === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+        for (let p = 1; p <= totalPages; p++) {
+            if (totalPages <= 5 || p === 1 || p === totalPages || Math.abs(p - _sdCurrentPage) <= 1) {
+                pHtml += `<button class="sd-page-btn ${p === _sdCurrentPage ? 'active' : ''}" onclick="_sdGoPage(${p})">${p}</button>`;
+            } else if (p === 2 && _sdCurrentPage > 3) {
+                pHtml += `<span class="sd-page-ellipsis">…</span>`;
+            } else if (p === totalPages - 1 && _sdCurrentPage < totalPages - 2) {
+                pHtml += `<span class="sd-page-ellipsis">…</span>`;
+            }
+        }
+        pHtml += `<button class="sd-page-btn" onclick="_sdGoPage(${_sdCurrentPage + 1})" ${_sdCurrentPage === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+        ctrlEl.innerHTML = pHtml;
+    }
+
+    // Update system alert card (pending fee count)
+    try {
+        const fees = await api('/api/fees?status=Pending');
+        const alertEl = document.getElementById('sdAlertCount');
+        if (alertEl && fees && Array.isArray(fees)) {
+            alertEl.innerHTML = `${fees.length} students pending<br>fee clearance`;
+        }
+    } catch(e) {}
 }
+
+function _sdGoPage(p) {
+    _sdCurrentPage = p;
+    loadStudents();
+}
+
 
 async function handleAddStudent(e) {
     e.preventDefault();

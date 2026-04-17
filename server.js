@@ -5,10 +5,14 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const dotenv = require('dotenv');
+const dns = require('dns');
 const connectDB = require('./config/db');
 
 // Load environment variables
 dotenv.config();
+
+// Force Node.js to use Google DNS (fixes MongoDB Atlas SRV lookup)
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 // Connect to MongoDB
 connectDB();
